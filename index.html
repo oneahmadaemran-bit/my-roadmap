@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14161f">
+  <meta name="description" content="My personal roadmap: daily habits, goals and progress.">
+  <title>My Roadmap</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>My Roadmap</h1>
+    <span id="todayLabel" class="muted"></span>
+  </header>
+
+  <main>
+    <!-- TODAY -->
+    <section id="tab-today" class="tab active">
+      <div class="stats">
+        <div class="stat"><div class="stat-num" id="streak">0</div><div class="stat-label">🔥 day streak</div></div>
+        <div class="stat"><div class="stat-num" id="todayPct">0%</div><div class="stat-label">today done</div></div>
+        <div class="stat"><div class="stat-num" id="roadmapPct">0%</div><div class="stat-label">roadmap done</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Daily habits</h2></div>
+        <ul id="habitList" class="list"></ul>
+        <form id="habitForm" class="add-row">
+          <input id="habitInput" placeholder="Add a daily habit…" maxlength="80" autocomplete="off">
+          <button type="submit">Add</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Today's focus</h2></div>
+        <p class="muted small">The next open step from each goal.</p>
+        <ul id="focusList" class="list"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Reflection</h2></div>
+        <textarea id="reflection" rows="4" placeholder="What went well today? What will I do better tomorrow?"></textarea>
+        <p id="reflectionSaved" class="muted small"></p>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section id="tab-roadmap" class="tab">
+      <div class="card">
+        <div class="card-head"><h2>Who I'm becoming</h2></div>
+        <textarea id="vision" rows="4" placeholder="Describe the person you want to become…"></textarea>
+      </div>
+
+      <div id="goalList"></div>
+
+      <form id="goalForm" class="card goal-form">
+        <h2>New goal</h2>
+        <input id="goalTitle" placeholder="Goal (e.g. Run a half marathon)" maxlength="100" required autocomplete="off">
+        <input id="goalWhy" placeholder="Why does it matter to me?" maxlength="200" autocomplete="off">
+        <div class="row">
+          <label class="grow">Target date <input id="goalDate" type="date"></label>
+          <label>Color <input id="goalColor" type="color" value="#7c6cff"></label>
+        </div>
+        <button type="submit">Add goal</button>
+      </form>
+    </section>
+
+    <!-- PROGRESS -->
+    <section id="tab-progress" class="tab">
+      <div class="card">
+        <div class="card-head"><h2>Last 20 weeks</h2></div>
+        <div id="heatmap" class="heatmap"></div>
+        <div class="legend muted small">Less <span class="cell l0"></span><span class="cell l1"></span><span class="cell l2"></span><span class="cell l3"></span><span class="cell l4"></span> More</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Goals</h2></div>
+        <div id="goalProgress"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Past reflections</h2></div>
+        <ul id="reflectionList" class="reflections"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Backup</h2></div>
+        <p class="muted small">Your data lives only on this device. Export a backup file, then Import it on another device to move your progress.</p>
+        <div class="row">
+          <button id="exportBtn" type="button">Export</button>
+          <label class="button-like">Import<input id="importFile" type="file" accept="application/json,.json" hidden></label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button data-tab="today" class="active">☀️<span>Today</span></button>
+    <button data-tab="roadmap">🗺️<span>Roadmap</span></button>
+    <button data-tab="progress">📈<span>Progress</span></button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
